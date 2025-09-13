@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fetch Single User ID</title>
+</head>
+<body>
+  <h1>User ID List</h1>
+  <ul id="userID"></ul>
+
+  <script>
+    async function showList(id) {
+      try {
+       
+        const res = await fetch(`https://jsonplaceholder.typicode.com/users/${id}`);
+        const user = await res.json(); 
+
+        const listItem = document.getElementById("userID");
+        listItem.innerHTML = "";
+
+
+        const list = document.createElement("li");
+        list.innerText = `ID: ${user.id}, Name: ${user.name}, Email: ${user.email}`;
+        listItem.appendChild(list);
+
+      } catch (error) {
+        console.error("Error fetching user", error);
+      }
+    }
+
+
+    showList(1);
+  </script>
+</body>
+</html>
